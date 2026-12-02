@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#176d73" />
+  <meta name="description" content="Plataforma participativa para compartilhar ideias e registrar demandas da comunidade escolar." />
+  <title>Conecta — Plataforma Participativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Conecta, início">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 39V21l9-7 9 7v18M25 39V11l8-6 8 6v28M3 39h42M13 39V27h7v12M31 19h5M31 25h5M31 31h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><strong>Conecta</strong><small>PLATAFORMA PARTICIPATIVA</small></span>
+    </a>
+    <div class="topbar-message">Sua voz ajuda a transformar a escola.</div>
+    <div class="avatar" aria-label="Área do estudante"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.8-3.4 3.2-5.2 7-5.2s6.2 1.8 7 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+  </header>
+
+  <div class="layout" id="inicio">
+    <aside class="sidebar">
+      <p class="side-label">MENU PRINCIPAL</p>
+      <a class="nav-link active" href="#inicio"><span>⌂</span> Início</a>
+      <a class="nav-link" href="#formulario"><span>＋</span> Enviar contribuição</a>
+      <a class="nav-link" href="#como-funciona"><span>☷</span> Como funciona</a>
+      <div class="sidebar-note"><span class="note-icon">✦</span><strong>Participe!</strong><p>Uma comunidade melhor começa quando todo mundo pode ser ouvido.</p></div>
+      <div class="side-footer">PROJETO CIDADES INTELIGENTES</div>
+    </aside>
+
+    <main class="main-content">
+      <section class="welcome-row">
+        <div><p class="eyebrow">PARTICIPAÇÃO CIDADÃ</p><h1>O que podemos melhorar?</h1><p class="welcome-copy">Compartilhe uma dificuldade, sugestão ou ideia para melhorar nossa comunidade escolar.</p></div>
+        <div class="welcome-art" aria-hidden="true"><span class="sun"></span><span class="building b1"></span><span class="building b2"></span><span class="building b3"></span><span class="ground"></span></div>
+      </section>
+
+      <section class="form-card" id="formulario">
+        <div class="card-heading">
+          <div><span class="step-tag">SUA CONTRIBUIÇÃO</span><h2>Enviar uma contribuição</h2><p>Leva só alguns minutos. Você pode se identificar ou enviar anonimamente.</p></div>
+          <div class="heading-icon" aria-hidden="true">✎</div>
+        </div>
+
+        <div class="progress" aria-label="Etapas do formulário"><span class="progress-line"></span><div class="progress-step current"><span>1</span><small>Identificação</small></div><div class="progress-step"><span>2</span><small>Mensagem</small></div><div class="progress-step"><span>3</span><small>Concluir</small></div></div>
+
+        <form id="contributionForm">
+          <fieldset class="form-section">
+            <legend>01 <span>Sobre você</span></legend>
+            <label class="switch-row" for="anonymous"><span><strong>Quero enviar anonimamente</strong><small>Seu nome não será solicitado nem exibido.</small></span><input type="checkbox" id="anonymous" checked /><span class="switch" aria-hidden="true"></span></label>
+            <div class="field" id="nameField" hidden><label for="name">Nome <span class="optional">(opcional)</span></label><input type="text" id="name" name="name" placeholder="Como podemos chamar você?" autocomplete="name" /></div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>02 <span>Sua contribuição</span></legend>
+            <div class="field-grid">
+              <div class="field"><label for="type">Tipo de contribuição <b>*</b></label><select id="type" name="type" required><option value="" disabled selected>Selecione uma opção</option><option value="Reclamação">Registrar uma dificuldade</option><option value="Sugestão">Enviar uma sugestão</option><option value="Ideia de projeto">Propor uma ideia de projeto</option><option value="Elogio">Compartilhar algo positivo</option></select></div>
+              <div class="field"><label for="category">Assunto <b>*</b></label><select id="category" name="category" required><option value="" disabled selected>Escolha um assunto</option><option>Infraestrutura</option><option>Ensino e aprendizagem</option><option>Transporte e acesso</option><option>Alimentação</option><option>Segurança e acolhimento</option><option>Atividades e projetos</option><option>Outro</option></select></div>
+            </div>
+            <div class="field"><label for="title">Título <b>*</b></label><input id="title" name="title" type="text" maxlength="80" placeholder="Resuma sua contribuição em poucas palavras" required /><div class="field-hint">Ex.: Mais atividades culturais no intervalo</div></div>
+            <div class="field"><label for="message">Conte um pouco mais <b>*</b></label><textarea id="message" name="message" rows="5" maxlength="700" placeholder="Explique a situação ou apresente sua ideia. Quanto mais detalhes, melhor!" required></textarea><div class="textarea-footer"><span>Evite incluir dados pessoais de outras pessoas.</span><span id="charCount">0/700</span></div></div>
+          </fieldset>
+
+          <div class="privacy-note"><span>♧</span><p><strong>Privacidade em primeiro lugar.</strong> Este é um protótipo demonstrativo. As informações preenchidas não são enviadas nem armazenadas em um servidor.</p></div>
+          <div class="form-actions"><button class="clear-button" type="reset">Limpar formulário</button><button class="submit-button" type="submit">Enviar contribuição <span>→</span></button></div>
+        </form>
+      </section>
+
+      <section class="how-section" id="como-funciona"><div><p class="eyebrow">SIMPLES E PARTICIPATIVO</p><h2>Como funciona?</h2></div><div class="how-grid"><article><span>01</span><h3>Compartilhe</h3><p>Registre anonimamente uma dificuldade ou envie uma ideia.</p></article><article><span>02</span><h3>Construa junto</h3><p>As ideias podem ser organizadas e desenvolvidas em grupos.</p></article><article><span>03</span><h3>Participe</h3><p>As propostas podem ser votadas pela comunidade escolar.</p></article></div></section>
+      <footer>CONecta <span>•</span> PARTICIPAÇÃO QUE FAZ A DIFERENÇA <span class="footer-right">PROTÓTIPO ACADÊMICO</span></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-check">✓</span><div><strong>Contribuição registrada!</strong><p>Esta é uma simulação. Nenhum dado foi enviado.</p></div><button type="button" id="closeToast" aria-label="Fechar aviso">×</button></div>
+  <script src="script.js"></script>
+</body>
+</html>
